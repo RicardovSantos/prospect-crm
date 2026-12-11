@@ -8,9 +8,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     services:
       postgres:
         image: postgres:16
@@ -26,7 +31,7 @@ jobs:
           --health-retries 5
     env:
       # Valores só de teste, descartáveis (o banco do CI some ao fim do job).
-      DATABASE_URL: postgres://postgres:test@localhost:5432/prospect
+      DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/prospect
       APP_PASSWORD: senha-de-teste-123456
       SESSION_SECRET: segredo-de-teste-com-pelo-menos-32-caracteres
       COOKIE_INSECURE: '1'
@@ -39,7 +44,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: npm test -- --test-timeout=60000
       - run: npm audit --omit=dev --audit-level=high
       - uses: actions/setup-python@v5
         with:
