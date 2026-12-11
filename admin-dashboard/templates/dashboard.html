@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Prospect Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<header class="app-header">
+  <div class="hd">
+    <div class="logo"><span class="mark">E</span><div>Prospect<small>Admin</small></div></div>
+    <div class="hd-sp"></div>
+    <nav class="nav-tabs">
+      <a href="{{ url_for('dashboard') }}" class="on">Dashboard</a>
+      <a href="{{ url_for('usuarios') }}">Gerenciar Usuários</a>
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-hd">
+    <h1>Visão geral</h1>
+    <div class="sub">Acompanhe os inscritos, assinaturas ativas e vencimentos.</div>
+  </div>
+
+  <div class="kpi-grid" id="kpis">
+    <div class="kpi k-total"><span class="ico">👥</span><div class="lbl">Inscritos</div><div class="num" id="kTotal">—</div></div>
+    <div class="kpi k-ativos"><span class="ico">✅</span><div class="lbl">Ativos</div><div class="num" id="kAtivos">—</div></div>
+    <div class="kpi k-inativos"><span class="ico">⏸️</span><div class="lbl">Inativos</div><div class="num" id="kInativos">—</div></div>
+    <div class="kpi k-vencendo"><span class="ico">⏰</span><div class="lbl">Vencem em 7 dias</div><div class="num" id="kVencendo">—</div></div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="big" id="heroPct">—</div>
+      <div class="tx">dos inscritos estão com assinatura ativa</div>
+    </div>
+    <a href="{{ url_for('usuarios') }}" class="cta">Gerenciar usuários →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><h2>⏰ Vencendo nos próximos 7 dias</h2><span class="count" id="soonCount">0</span></div>
+    <div class="table-wrap">
+      <table class="subs">
+        <thead><tr><th>Nome</th><th>E-mail</th><th>Plano</th><th>Vencimento</th></tr></thead>
+        <tbody id="soonBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

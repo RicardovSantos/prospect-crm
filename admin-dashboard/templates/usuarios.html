@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerenciar Usuários · Prospect Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body data-csrf="{{ csrf }}">
+<header class="app-header">
+  <div class="hd">
+    <div class="logo"><span class="mark">E</span><div>Prospect<small>Admin</small></div></div>
+    <div class="hd-sp"></div>
+    <nav class="nav-tabs">
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('usuarios') }}" class="on">Gerenciar Usuários</a>
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Sair</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-hd">
+    <h1>Gerenciar Usuários</h1>
+    <div class="sub">Edite dados, ajuste vencimento, ative/desative ou remova inscritos.</div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <span class="ic">🔍</span>
+      <input type="search" id="q" placeholder="Buscar por nome ou e-mail…">
+    </div>
+    <div class="seg" id="filtro">
+      <button data-f="" class="on">Todos</button>
+      <button data-f="ativo">Ativos</button>
+      <button data-f="inativo">Inativos</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><h2>Inscritos</h2><span class="count" id="count">0</span></div>
+    <div class="table-wrap">
+      <table class="subs">
+        <thead><tr>
+          <th>Nome</th><th>E-mail</th><th>Plano</th><th>Status</th><th>Vencimento</th><th></th>
+        </tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- Modal editar -->
+<div class="overlay" id="editOverlay">
+  <div class="modal">
+    <div class="modal-hd"><h3>Editar inscrito</h3><button class="x" data-close>✕</button></div>
+    <div class="modal-bd">
+      <div class="modal-err" id="editErr"></div>
+      <div class="field"><label>Nome</label><input type="text" id="fNome"></div>
+      <div class="field"><label>E-mail</label><input type="email" id="fEmail"></div>
+      <div class="field"><label>Status da assinatura</label>
+        <select id="fStatus">
+          <option value="authorized">Ativa (authorized)</option>
+          <option value="trial">Teste grátis (trial)</option>
+          <option value="pending">Pendente</option>
+          <option value="paused">Pausada</option>
+          <option value="cancelled">Cancelada</option>
+          <option value="inactive">Inativa</option>
+        </select>
+      </div>
+      <div class="field"><label>Data de vencimento</label><input type="date" id="fExpira"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" data-close>Cancelar</button>
+        <button class="btn primary" id="btnSalvar">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal excluir -->
+<div class="overlay" id="delOverlay">
+  <div class="modal">
+    <div class="modal-hd"><h3>Excluir inscrito</h3><button class="x" data-close-del>✕</button></div>
+    <div class="modal-bd">
+      <div class="danger-note">
+        <b>Ação irreversível.</b> Isso remove permanentemente o inscrito <b id="delNome"></b>
+        e <b>todos os dados dele</b> (leads, mensagens, arquivos, assinatura). Não dá para desfazer.
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" data-close-del>Cancelar</button>
+        <button class="btn danger" id="btnExcluir">Excluir definitivamente</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='js/usuarios.js') }}"></script>
+</body>
+</html>

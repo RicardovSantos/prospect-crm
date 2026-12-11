@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Chave API Google Places · Prospect CRM</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+html,body{height:auto;overflow:auto;}
+.help-page{max-width:720px;margin:0 auto;padding:0 16px 60px;}
+.help-page-hd{padding:22px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.help-page-hd h1{font-family:'Sora','Inter',sans-serif;font-size:20px;font-weight:800;color:var(--chumbo);margin:0;}
+.help-page-hd .sub{font-size:13px;color:var(--muted);margin-top:2px;}
+.help-back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--white);color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;transition:.15s;}
+.help-back:hover{color:var(--chumbo);border-color:var(--chumbo);}
+.help-sec{background:var(--white);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px;}
+.help-sec-hd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--white);border-bottom:1px solid var(--line);font-family:'Sora','Inter',sans-serif;font-size:13px;font-weight:700;color:var(--chumbo);}
+.help-sec-ic{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+details.faq{border-bottom:1px solid var(--line);}
+details.faq:last-child{border-bottom:none;}
+details.faq summary{padding:13px 16px;font-size:14px;font-weight:600;color:var(--chumbo);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none;}
+details.faq summary::-webkit-details-marker{display:none;}
+details.faq summary::after{content:'+';font-size:18px;font-weight:400;color:var(--muted-2);flex-shrink:0;transition:.15s;}
+details.faq[open] summary::after{content:'-';}
+details.faq summary:hover{background:var(--bg);}
+details.faq .faq-body{padding:0 16px 14px;font-size:14px;color:var(--muted);line-height:1.65;}
+details.faq .faq-body p{margin:0 0 8px;}
+details.faq .faq-body p:last-child{margin:0;}
+details.faq .faq-body strong{color:var(--chumbo);}
+details.faq .faq-body code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px;color:#6117C4;}
+details.faq .faq-body ol{margin:6px 0 0;padding-left:18px;}
+details.faq .faq-body ol li{margin-bottom:6px;}
+details.faq .faq-body a{color:#6117C4;font-weight:600;word-break:break-all;}
+.step-block{padding:16px 16px 4px;border-bottom:1px solid var(--line);}
+.step-block:last-child{border-bottom:none;padding-bottom:16px;}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#6117C4,#21A8E4);color:#fff;font-size:12px;font-weight:800;flex-shrink:0;margin-right:10px;}
+.step-title{display:flex;align-items:center;font-size:14px;font-weight:700;color:var(--chumbo);margin-bottom:10px;}
+.step-body{font-size:14px;color:var(--muted);line-height:1.65;padding-bottom:12px;}
+.step-body p{margin:0 0 8px;}
+.step-body p:last-child{margin:0;}
+.step-body strong{color:var(--chumbo);}
+.step-body a{color:#6117C4;font-weight:600;word-break:break-all;}
+.step-body ol{margin:6px 0 8px;padding-left:18px;}
+.step-body ol li{margin-bottom:6px;}
+.step-body ul{margin:6px 0 8px;padding-left:18px;}
+.step-body ul li{margin-bottom:4px;}
+.screenshot-placeholder{border:2px dashed var(--line);border-radius:12px;height:180px;display:flex;align-items:center;justify-content:center;margin:12px 0;color:var(--muted-2);font-size:13px;font-weight:600;background:var(--bg);}
+.intro-card{background:linear-gradient(135deg,#f0f7ff,#f3eeff);border:1.5px solid #c7d7f5;border-radius:16px;padding:18px 18px;margin-bottom:12px;}
+.intro-card p{margin:0 0 8px;font-size:14px;color:var(--chumbo);line-height:1.65;}
+.intro-card p:last-child{margin:0;}
+.intro-card strong{color:#6117C4;}
+.badge-free{display:inline-flex;align-items:center;gap:5px;background:#dcfce7;border:1px solid #bbf7d0;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;color:#15803d;margin-top:6px;}
+.alert-warn{background:#fef9c3;border:1.5px solid #fde047;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#713f12;margin:10px 0;line-height:1.55;}
+.alert-warn strong{color:#92400e;}
+.link-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;background:linear-gradient(135deg,#6117C4,#21A8E4);color:#fff;font-size:13px;font-weight:700;text-decoration:none;margin:8px 0;}
+.help-wa{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:22px 20px;text-align:center;margin-top:12px;}
+.help-wa p{font-size:14px;color:var(--muted);margin:0 0 14px;}
+.help-wa-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:99px;background:#25D366;color:#fff;font-size:14px;font-weight:700;text-decoration:none;transition:.15s;}
+.help-wa-btn:hover{background:#1dbb5a;}
+</style>
+</head>
+<body>
+<div class="help-page">
+
+  <div class="help-page-hd">
+    <div>
+      <h1>Chave API do Google Places</h1>
+      <div class="sub">Passo a passo completo para conseguir sua chave</div>
+    </div>
+    <a class="help-back" href="/app">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Voltar ao app
+    </a>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <p>O Raspador do Prospect CRM busca negócios diretamente no Google Maps usando a <strong>API do Google Places</strong>. Para isso você precisa de uma chave de acesso (uma senha alfanumérica que começa com <strong>AIzaSy...</strong>).</p>
+    <p>A chave é <strong>gratuita</strong> para uso normal: o Google oferece USD 200 de credito por mes, o que cobre em torno de 100 mil buscas mensais sem custo nenhum.</p>
+    <p>O Google exige cadastro de cartao de credito, mas <strong>nao cobra nada</strong> enquanto o uso ficar dentro do limite gratuito.</p>
+    <span class="badge-free">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13"><polyline points="20 6 9 17 4 12"/></svg>
+      100% gratuito para uso normal
+    </span>
+  </div>
+
+  <!-- CONTA GOOGLE -->
+  <div class="help-sec">
+    <div class="help-sec-hd">
+      <span class="help-sec-ic" style="background:linear-gradient(135deg,#4285F4,#34A853)">
+        <svg viewBox="0 0 24 24" fill="#fff" width="15" height="15"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      </span>
+      Antes de comecar: voce precisa de uma conta Google (Gmail)
+    </div>
+    <details class="faq">
+      <summary>Ja tenho Gmail. Posso usar essa mesma conta?</summary>
+      <div class="faq-body">
+        <p>Sim. Use a sua conta Gmail normalmente. Pode ser conta pessoal, profissional ou qualquer conta Google que voce ja tenha. Pule esta etapa e va direto para o <strong>Passo 1</strong> abaixo.</p>
+      </div>
+    </details>
+    <details class="faq">
+      <summary>Nao tenho Gmail. Como crio uma conta Google?</summary>
+      <div class="faq-body">
+        <p><strong>Acesse o link abaixo para criar sua conta Google:</strong></p>
+        <p><a href="https://accounts.google.com/signup" target="_blank" rel="noopener">https://accounts.google.com/signup</a></p>
+        <p><strong>No celular (mobile):</strong></p>
+        <ol>
+          <li>Abra o link acima no navegador do celular</li>
+          <li>Preencha: Nome, Sobrenome</li>
+          <li>Escolha um nome de usuario (ex.: seunome2025) e clique em Proximo</li>
+          <li>Crie uma senha forte (minimo 8 caracteres, com letras e numeros)</li>
+          <li>Informe um numero de celular para verificacao e clique em Proximo</li>
+          <li>Digite o codigo de 6 digitos que o Google enviou por SMS</li>
+          <li>Aceite os termos e pronto. Sua conta esta criada</li>
+        </ol>
+        <p><strong>No computador (desktop):</strong> o processo e identico, apenas com a tela maior e mais facil de visualizar.</p>
+        <div class="screenshot-placeholder">[ Print: tela de criacao de conta Google ]</div>
+        <p>Com a conta criada, va para o <strong>Passo 1</strong> abaixo.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- PASSOS -->
+  <div class="help-sec">
+    <div class="help-sec-hd">
+      <span class="help-sec-ic" style="background:linear-gradient(135deg,#6117C4,#21A8E4)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>
+      </span>
+      Passo a passo para obter a chave API
+    </div>
+
+    <!-- PASSO 1 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">1</span>Acessar o Google Cloud Console</div>
+      <div class="step-body">
+        <p>O Google Cloud Console e o painel onde voce cria e gerencia as credenciais de API. Acesse o link abaixo e faca login com sua conta Google:</p>
+        <p><a href="https://console.cloud.google.com/" target="_blank" rel="noopener">https://console.cloud.google.com/</a></p>
+        <p>Na primeira vez, o Google pode pedir para aceitar os termos de servico. Aceite e continue.</p>
+        <div class="screenshot-placeholder">[ Print: tela inicial do Google Cloud Console ]</div>
+      </div>
+    </div>
+
+    <!-- PASSO 2 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">2</span>Criar um projeto</div>
+      <div class="step-body">
+        <p>Toda credencial precisa estar dentro de um projeto. Siga os passos:</p>
+        <ol>
+          <li>No canto superior esquerdo, ao lado do logo "Google Cloud", clique em <strong>Selecionar projeto</strong></li>
+          <li>Na janela que abrir, clique em <strong>Novo projeto</strong> (canto superior direito da janela)</li>
+          <li>No campo <strong>Nome do projeto</strong>, escreva algo como <strong>Prospect CRM</strong></li>
+          <li>Clique em <strong>Criar</strong></li>
+          <li>Aguarde alguns segundos. Quando o projeto estiver pronto, clique nele para selecioná-lo</li>
+        </ol>
+        <p>Certifique-se de que o nome do projeto aparece no seletor no topo da pagina antes de continuar.</p>
+        <div class="screenshot-placeholder">[ Print: criacao de novo projeto ]</div>
+      </div>
+    </div>
+
+    <!-- PASSO 3 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">3</span>Ativar a Places API (New)</div>
+      <div class="step-body">
+        <p>Agora e preciso ativar a API especifica para busca de lugares. Acesse diretamente pelo link abaixo ou siga o caminho manual:</p>
+        <p><a href="https://console.cloud.google.com/apis/library" target="_blank" rel="noopener">https://console.cloud.google.com/apis/library</a></p>
+        <p><strong>Caminho manual:</strong> No menu lateral esquerdo, clique em <strong>APIs e servicos</strong> e depois em <strong>Biblioteca</strong>.</p>
+        <ol>
+          <li>Na caixa de busca, digite: <code>Places API</code></li>
+          <li>Nos resultados, clique em <strong>Places API (New)</strong> (esta e a versao atual, de 2024/2025)</li>
+          <li>Clique no botao azul <strong>Ativar</strong></li>
+          <li>Aguarde alguns segundos ate a pagina confirmar que a API foi ativada</li>
+        </ol>
+        <div class="screenshot-placeholder">[ Print: ativacao da Places API (New) ]</div>
+      </div>
+    </div>
+
+    <!-- PASSO 4 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">4</span>Configurar o faturamento (obrigatorio para liberar a API)</div>
+      <div class="step-body">
+        <div class="alert-warn">
+          <strong>Por que o Google pede cartao?</strong> O Google exige um metodo de pagamento para identificar que voce e uma pessoa real e nao um robo. O uso basico e gratuito. Voce so seria cobrado se ultrapassar USD 200 de uso por mes, o que equivale a mais de 100 mil buscas.
+        </div>
+        <p>Acesse a pagina de faturamento:</p>
+        <p><a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener">https://console.cloud.google.com/billing</a></p>
+        <ol>
+          <li>Clique em <strong>Criar conta de faturamento</strong> (ou <strong>Vincular conta de faturamento</strong> se ja aparecer uma opção)</li>
+          <li>Preencha seu nome, endereco e dados do cartao (Visa, Mastercard ou debito)</li>
+          <li>Clique em <strong>Enviar e ativar o faturamento gratuito</strong> (ou botao equivalente)</li>
+          <li>O Google pode fazer uma cobranca temporaria de R$ 1,00 para validar o cartao. Esse valor e estornado em alguns dias</li>
+        </ol>
+        <p>Cartoes de debito Visa e Mastercard sao aceitos na maioria dos casos. Cartoes pre-pagos geralmente nao funcionam.</p>
+        <div class="screenshot-placeholder">[ Print: tela de configuracao de faturamento ]</div>
+      </div>
+    </div>
+
+    <!-- PASSO 5 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">5</span>Criar a chave de API (Credencial)</div>
+      <div class="step-body">
+        <p>Agora voce vai gerar a chave que sera colada no Prospect CRM. Acesse:</p>
+        <p><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">https://console.cloud.google.com/apis/credentials</a></p>
+        <p><strong>Caminho manual:</strong> Menu lateral esquerdo, clique em <strong>APIs e servicos</strong> e depois em <strong>Credenciais</strong>.</p>
+        <ol>
+          <li>Clique em <strong>+ Criar credenciais</strong> (botao no topo da pagina)</li>
+          <li>Selecione <strong>Chave de API</strong></li>
+          <li>Uma janela vai aparecer mostrando a sua chave. Ela tem o formato <code>AIzaSy...</code></li>
+          <li>Clique em <strong>Copiar</strong> (icone de copiar ao lado da chave) e guarde em algum lugar seguro</li>
+          <li>Clique em <strong>Fechar</strong></li>
+        </ol>
+        <div class="screenshot-placeholder">[ Print: chave de API gerada ]</div>
+      </div>
+    </div>
+
+    <!-- PASSO 6 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">6</span>Restringir a chave (recomendado)</div>
+      <div class="step-body">
+        <p>Restringir a chave e uma medida de seguranca para que ela so funcione com a Places API. Se alguem descobrir sua chave, nao conseguira usar em outros servicos.</p>
+        <ol>
+          <li>Na lista de credenciais, clique no nome da chave que voce acabou de criar</li>
+          <li>Role ate a secao <strong>Restricoes de API</strong></li>
+          <li>Selecione <strong>Restringir chave</strong></li>
+          <li>No campo que aparece, escolha <strong>Places API (New)</strong></li>
+          <li>Clique em <strong>Salvar</strong></li>
+        </ol>
+        <div class="screenshot-placeholder">[ Print: tela de restricao da chave ]</div>
+      </div>
+    </div>
+
+    <!-- PASSO 7 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">7</span>Colar a chave no Prospect CRM</div>
+      <div class="step-body">
+        <ol>
+          <li>Abra o Prospect CRM no celular ou computador</li>
+          <li>Toque no menu <strong>Raspador</strong> (icone de lupa na barra inferior)</li>
+          <li>No campo <strong>"Sua chave da API do Google Places"</strong>, cole a chave copiada no Passo 5</li>
+          <li>Clique em <strong>Testar e Salvar</strong></li>
+          <li>Se aparecer a mensagem <strong>"Chave salva e funcionando"</strong>, esta tudo certo</li>
+        </ol>
+        <div class="screenshot-placeholder">[ Print: campo da chave no Prospect CRM ]</div>
+      </div>
+    </div>
+
+    <!-- PASSO 8 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">8</span>Primeiro teste</div>
+      <div class="step-body">
+        <ol>
+          <li>Ainda na tela do Raspador, no campo <strong>"O que voce quer pesquisar?"</strong>, escreva: <strong>restaurante em Sao Paulo, SP</strong></li>
+          <li>Deixe a quantidade de paginas em 1 (para o teste ser rapido)</li>
+          <li>Clique em <strong>Pesquisar negocios</strong></li>
+          <li>Em alguns segundos, os resultados devem aparecer na tela com nome, telefone, site e endereco</li>
+        </ol>
+        <div class="screenshot-placeholder">[ Print: resultados da primeira busca ]</div>
+        <p><strong>Se nao aparecer nada ou der erro:</strong> veja as solucoes abaixo na secao de perguntas frequentes.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <div class="help-sec">
+    <div class="help-sec-hd">
+      <span class="help-sec-ic" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </span>
+      Duvidas frequentes e erros comuns
+    </div>
+
+    <details class="faq">
+      <summary>Vou ser cobrado? Quanto custa por mes?</summary>
+      <div class="faq-body">
+        <p>Para o uso normal do Raspador, nao. O Google oferece <strong>USD 200 de credito gratuito por mes</strong>. Cada pagina de resultados (20 lugares) custa cerca de USD 0,04. Isso significa que voce pode buscar ate <strong>100 mil negocios por mes de graca</strong>.</p>
+        <p>Se ultrapassar esse limite (o que exige um volume de uso muito grande), o Google começa a cobrar automaticamente. Voce pode configurar alertas de orcamento no proprio Console para nao ser surpreendido.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>O Google aceita cartao de debito?</summary>
+      <div class="faq-body">
+        <p>Sim. Cartoes de debito das bandeiras <strong>Visa e Mastercard</strong> sao aceitos na maioria dos casos. Cartoes pre-pagos (como os descartaveis de bancos digitais) geralmente nao funcionam. Se o seu cartao de debito nao for aceito, use um cartao de credito.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Apareceu o erro REQUEST_DENIED. O que faco?</summary>
+      <div class="faq-body">
+        <p>Esse erro significa que a chave existe mas nao esta autorizada a usar a Places API. Verifique os dois pontos abaixo:</p>
+        <ol>
+          <li><strong>A Places API (New) foi ativada?</strong> Acesse <a href="https://console.cloud.google.com/apis/library" target="_blank" rel="noopener">console.cloud.google.com/apis/library</a>, busque "Places API" e confirme que aparece como "Ativada".</li>
+          <li><strong>O faturamento esta vinculado?</strong> Sem faturamento, a API nao funciona mesmo com a chave ativa. Acesse <a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener">console.cloud.google.com/billing</a> e verifique se tem uma conta de faturamento vinculada ao projeto.</li>
+        </ol>
+        <p>Apos corrigir, pode levar ate 5 minutos para a mudanca fazer efeito.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>A busca retornou 0 resultados. O que pode ser?</summary>
+      <div class="faq-body">
+        <p>Algumas causas comuns:</p>
+        <ul>
+          <li><strong>Cidade escrita errada:</strong> escreva de forma clara, como <em>"dentista em Curitiba, PR"</em>. Incluir o estado ajuda muito.</li>
+          <li><strong>Nicho muito especifico:</strong> tente termos mais simples. Em vez de "micropigmentacao de sobrancelha", use "estetica".</li>
+          <li><strong>Chave com restricao excessiva:</strong> se voce restringiu a chave por IP ou HTTP referrer, isso pode bloquear o Raspador. Remova as restricoes de site/IP e mantenha apenas a restricao por API (Places API).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Perdi minha chave. Como recupero?</summary>
+      <div class="faq-body">
+        <p>Acesse <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">console.cloud.google.com/apis/credentials</a>, clique no nome da chave que voce criou e copie o valor mostrado na pagina. Se preferir, crie uma nova chave clicando em <strong>+ Criar credenciais</strong> e repita os passos 5 e 6 deste guia.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Posso usar a mesma chave em varios dispositivos?</summary>
+      <div class="faq-body">
+        <p>Sim. A chave e vinculada ao seu projeto no Google Cloud, nao ao dispositivo. Voce pode usar a mesma chave no celular, no tablet e no computador. O consumo do credito gratuito e somado entre todos os usos.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Como configuro um alerta para nao ser cobrado?</summary>
+      <div class="faq-body">
+        <p>Acesse <a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener">console.cloud.google.com/billing</a>, clique na sua conta de faturamento e depois em <strong>Orcamentos e alertas</strong>. Configure um orcamento de USD 1 (um dolar) com alerta em 90%. Assim voce recebe um e-mail se o uso se aproximar do limite gratuito.</p>
+      </div>
+    </details>
+
+  </div>
+
+  <!-- SUPORTE -->
+  <div class="help-wa">
+    <p>Este é um projeto de demonstração: não há canal de suporte real.</p>
+  </div>
+
+</div>
+</body>
+</html>

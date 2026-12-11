@@ -1,0 +1,6 @@
+node_modules/
+.git/
+test/
+src/
+.env
+__pycache__/

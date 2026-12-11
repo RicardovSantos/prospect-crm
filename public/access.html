@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Acesso | Prospect CRM</title>
+  <link rel="stylesheet" href="/css/access.css">
+</head>
+<body>
+  <main class="access-shell">
+    <section class="access-intro">
+      <a href="/" class="brand"><img src="/images/logo.svg" alt="Prospect CRM"><span>Prospect</span></a>
+      <div>
+        <p class="eyebrow">Área segura</p>
+        <h1>Sua operação comercial, protegida por login.</h1>
+        <p>Entre para acessar leads, Kanban, propostas, contratos e indicadores da sua conta.</p>
+      </div>
+      <a class="back" href="/">← Voltar ao site institucional</a>
+    </section>
+    <section class="access-panel">
+      <div class="card">
+        <div id="loginView">
+          <h2>Acessar plataforma</h2>
+          <p class="sub">Use sua conta Prospect CRM.</p>
+          <button class="google" data-google>Continuar com Google</button>
+          <div class="divider"><span>ou entre com e-mail</span></div>
+          <form id="loginForm">
+            <label for="loginEmail">E-mail</label>
+            <input id="loginEmail" type="email" autocomplete="email" required>
+            <label for="loginPassword">Senha</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" required>
+            <button class="primary" type="submit">Entrar</button>
+          </form>
+          <p class="error" id="loginError" role="alert"></p>
+          <p class="switch">Ainda não tem conta? <button type="button" data-view="register">Criar conta</button></p>
+          <details>
+            <summary>Acesso administrativo</summary>
+            <form id="adminForm">
+              <label for="adminPassword">Senha de administrador</label>
+              <input id="adminPassword" type="password" autocomplete="current-password" required>
+              <button class="secondary" type="submit">Entrar como administrador</button>
+            </form>
+            <p class="error" id="adminError" role="alert"></p>
+          </details>
+        </div>
+        <div id="registerView" hidden>
+          <h2>Criar conta</h2>
+          <p class="sub">7 dias grátis para testar tudo, sem cartão de crédito.</p>
+          <button class="google" data-google data-register-google>Continuar com Google</button>
+          <div class="divider"><span>ou cadastre seu e-mail</span></div>
+          <form id="registerForm">
+            <label for="registerEmail">E-mail profissional</label>
+            <input id="registerEmail" type="email" autocomplete="email" required>
+            <label for="registerPassword">Senha (mínimo de 8 caracteres)</label>
+            <input id="registerPassword" type="password" minlength="8" autocomplete="new-password" required>
+            <label class="terms"><input id="terms" type="checkbox" required><span>Li e aceito os <a href="/termos.html" target="_blank">Termos de Uso</a> e a <a href="/privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+            <button class="primary" type="submit">Criar conta</button>
+          </form>
+          <p class="error" id="registerError" role="alert"></p>
+          <p class="switch">Já possui conta? <button type="button" data-view="login">Voltar ao login</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/access.js"></script>
+</body>
+</html>

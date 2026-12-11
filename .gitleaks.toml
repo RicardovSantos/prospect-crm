@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+# Valores fictícios de teste/exemplo usados na suíte, no CI e no README.
+# Só estas strings exatas são liberadas; as regras continuam ativas para todo o resto.
+[allowlist]
+description = "segredos descartáveis de teste"
+regexes = [
+  '''senha-de-teste-123456''',
+  '''segredo-de-teste-com-pelo-menos-32-caracteres''',
+  '''um-segredo-de-teste-com-32-caracteres-ou-mais''',
+  '''uma-senha-de-teste-12''',
+  '''senhaforte123''',
+]

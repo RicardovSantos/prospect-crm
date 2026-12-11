@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Prospect CRM · Prospecção e Contrato</title>
+<script src="/js/errorbanner.js"></script>
+<link rel="stylesheet" href="/css/styles.css">
+<script src="/vendor/html2canvas.min.js"></script>
+<script src="/vendor/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="app-header"><span class="brand-logo-link"><img class="brand-logo" id="brandLogo" alt="Prospect CRM"></span><span class="hd-spacer"></span><div class="hd-right"><button class="icon-btn icon-btn--help" id="btnHelp" title="Ajuda" aria-label="Ajuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button><button class="icon-btn primary" id="btnCfg" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></button><button class="btn-logout" id="btnLogout" style="display:none">Sair</button></div></div>
+<div class="trial-bar" id="trialBar" style="display:none"><span id="trialBarText"></span><button class="trial-bar-btn" id="trialBarBtn">Assinar agora</button></div>
+<nav class="tabbar"><button data-mod="kanban" class="on"><span class="ic"><i data-lucide="layout-grid"></i></span>Kanban</button><button data-mod="rasp"><span class="ic"><i data-lucide="map-pin"></i></span>Raspador</button><button data-mod="ct"><span class="ic"><i data-lucide="file-text"></i></span>Contrato</button><button data-mod="dash"><span class="ic"><i data-lucide="bar-chart-3"></i></span>Dashboard</button></nav>
+<div class="module-wrap">
+<section class="module active" id="mod-kanban">
+
+
+<header>
+  <div class="filter-bar" id="nicheFilter">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Buscar lead, bairro, telefone…">
+      <button class="search-fone-btn" id="btnFoneClean" title="Limpar número de telefone (remove +, espaços e traços)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+      </button>
+    </div>
+    <button class="fpill on" data-niche="">Todos</button>
+    <button class="fpill" data-niche="salao">💇 Salão</button>
+    <button class="fpill" data-niche="barbearia">💈 Barbearia</button>
+    <button class="fpill" data-niche="estetica">✨ Estética</button>
+    <button class="fpill" data-niche="lojista">🛍️ Lojista</button>
+    <button class="fpill" data-niche="academia">🏋️ Academia</button>
+    <button class="fpill" data-niche="restaurante">🍽️ Restaurante</button>
+    <button class="fpill" data-niche="clinica">🏥 Clínica</button>
+    <button class="fpill" data-niche="petshop">🐾 Pet Shop</button>
+    <div class="stat-chip">Leads <b id="statTotal">0</b></div>
+  </div>
+</header>
+
+<main class="board" id="board"></main>
+
+<button class="fab" id="btnImport">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  Importar leads
+</button>
+
+<div class="confirm-wrap" id="confirmWrap">
+  <div class="confirm-card">
+    <div class="confirm-ico" id="cfIco">⚠️</div>
+    <h3 id="cfTitle">Confirmar</h3>
+    <p id="cfMsg"></p>
+    <div id="cfTypeWrap" style="display:none">
+      <input id="cfTypeInput" autocapitalize="characters" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="confirm-actions">
+      <button class="btn ghost" id="cfCancel">Cancelar</button>
+      <button class="btn danger" id="cfOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Feito ✓</div>
+
+
+
+</section>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- LEAD SHEET -->
+<div class="sheet" id="leadSheet" role="dialog" aria-modal="true">
+  <div class="sheet-grab"><span></span></div>
+  <div class="sheet-hd">
+    <div class="t"><h2 id="lsTitle" class="gro">Lead</h2><div class="sub" id="lsSub"></div></div>
+    <button class="x-btn" data-close>✕</button>
+  </div>
+  <div class="sheet-bd" id="lsBody"></div>
+</div>
+
+<!-- IMPORT SHEET -->
+<div class="sheet" id="importSheet" role="dialog" aria-modal="true">
+  <div class="sheet-grab"><span></span></div>
+  <div class="sheet-hd">
+    <div class="t"><h2 class="gro">Importar leads</h2><div class="sub">JSON ou CSV do raspador do Google Maps</div></div>
+    <button class="x-btn" data-close>✕</button>
+  </div>
+  <div class="sheet-bd">
+    <div class="blk">
+      <div class="blk-title"><i data-lucide="upload"></i> Arquivo</div>
+      <label class="file-drop" for="fileInput">Toque para escolher um arquivo .json ou .csv</label>
+      <input type="file" id="fileInput" accept=".json,.csv,.txt,application/json,text/csv" style="display:none">
+    </div>
+    <div class="blk">
+      <div class="blk-title"><i data-lucide="clipboard-list"></i> Ou cole aqui</div>
+      <textarea class="paste" id="pasteArea" placeholder='[{"name":"Studio Aurora","category":"Salão de Beleza","phone":"+55 11 99999-0000","city":"São Paulo","county":"Penha","website":"https://instagram.com/..."}]'></textarea>
+      <div class="note">Aceita as colunas <code>name</code>, <code>category</code>, <code>phone</code>, <code>city</code>, <code>county</code> e <code>website</code> (mesmo formato da sua planilha). Leads repetidos pelo telefone são ignorados. <b>Filtro de site:</b> quem <b>não tem site</b> ou usa só <b>Instagram/Facebook</b> entra como prospecto; quem já tem <b>site próprio</b> vai pra <b>Vencidos</b> (etiqueta "Já tem site 🌐"). Números fixos ou sem o <b>9</b> do celular também vão pra <b>Vencidos</b> ("Não tem WhatsApp"). Use <b>📦 Arquivar</b> nos vencidos para tirá-los do board sem perder os números — assim eles <b>não voltam a ser importados</b>.</div>
+      <div style="height:11px"></div>
+      <button class="btn dark" id="btnDoImport" style="width:100%">Importar para o board</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIG SHEET -->
+<div class="sheet" id="cfgSheet" role="dialog" aria-modal="true">
+  <div class="sheet-grab"><span></span></div>
+  <div class="sheet-hd">
+    <div class="t"><h2 class="gro">Configurações</h2><div class="sub">Banner, proposta, prazos e dados</div></div>
+    <button class="x-btn" data-close>✕</button>
+  </div>
+  <div class="sheet-bd">
+    <div class="blk">
+      <div class="blk-title"><i data-lucide="user-round"></i> Perfil de trabalho</div>
+      <div class="f">
+        <select id="cfgProfile" class="cfg-select">
+          <option value="webdev">💻 Desenvolvedor Web</option>
+          <option value="vendas">💳 Executivo de Vendas</option>
+          <option value="advogado">⚖️ Advogado</option>
+          <option value="consultor">🎯 Consultor Empresarial</option>
+          <option value="corretor">🏠 Corretor de Imóveis</option>
+          <option value="seguros">🛡️ Agente de Seguros</option>
+          <option value="representante">🤝 Representante Comercial</option>
+          <option value="contador">📊 Contador</option>
+        </select>
+        <div class="cfg-profile-note">As mensagens de prospecção e modelos se adaptam ao perfil selecionado.</div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-title"><i data-lucide="timer"></i> Prazos automáticos (dias)</div>
+      <div class="f-grid">
+        <div class="f"><label>Aguardando Retorno</label><input type="number" id="cfgDlAguardando" inputmode="numeric" min="1" max="365"></div>
+        <div class="f"><label>Follow-up</label><input type="number" id="cfgDlFollowup" inputmode="numeric" min="1" max="365"></div>
+        <div class="f"><label>Interesse no Produto</label><input type="number" id="cfgDlInteresse" inputmode="numeric" min="1" max="365"></div>
+        <div class="f"><label>Vencidos → arquivar</label><input type="number" id="cfgDlVencidos" inputmode="numeric" min="1" max="365"></div>
+      </div>
+      <div class="note">Após o prazo, o card avança automaticamente para a próxima etapa. O contador fica visível no card.</div>
+      <div style="height:11px"></div>
+      <button class="btn dark" id="btnSaveDeadlines" style="width:100%">Salvar prazos</button>
+    </div>
+    <div class="blk">
+      <div class="blk-title"><i data-lucide="image"></i> Banner</div>
+      <div id="bannerStatus"></div>
+      <label class="file-drop" for="bannerFile">Toque para escolher o banner (PNG, JPG ou WEBP)</label>
+      <input type="file" id="bannerFile" accept="image/*" style="display:none">
+      <div class="note">A imagem fica salva no app. Use o botão <b>Enviar banner</b> no card — no celular abre a tela de compartilhar já com a imagem anexada pro WhatsApp.</div>
+    </div>
+    <div class="blk">
+      <div class="blk-title"><i data-lucide="file-text"></i> Proposta comercial (PDF)</div>
+      <div id="propStatus"></div>
+      <label class="file-drop" for="propFile">Toque para escolher o PDF da proposta</label>
+      <input type="file" id="propFile" accept="application/pdf,.pdf" style="display:none">
+      <div class="note">O PDF fica salvo no app. Quando o lead responder, use o botão <b>Enviar proposta</b> no card — no celular abre a tela de compartilhar já com o PDF anexado pro WhatsApp.</div>
+    </div>
+    <div class="blk">
+      <div class="blk-title"><i data-lucide="database"></i> Dados</div>
+      <div class="act-grid">
+        <button class="btn ghost" id="btnExport">Exportar backup</button>
+        <button class="btn ghost" id="btnImportBackup">Restaurar backup</button>
+        <button class="btn ghost full" id="btnClearVencidos">Arquivar vencidos 📦</button>
+      </div>
+      <div id="archivedInfo"></div>
+      <div class="act-grid" style="margin-top:8px">
+        <button class="btn danger full" id="btnClearAll">Apagar todos os leads</button>
+      </div>
+      <input type="file" id="backupFile" accept=".json" style="display:none">
+    </div>
+  </div>
+</div>
+
+<section class="module" id="mod-rasp">
+
+  <div class="wrap">
+    
+
+    <!-- Configuração -->
+    <section class="card">
+      <div class="field">
+        <label for="apiKey"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg> Sua chave da API do Google Places</label>
+        <div class="key-row">
+          <input type="password" id="apiKey" placeholder="Cole sua chave aqui (AIza...)" autocomplete="off" spellcheck="false" />
+          <button class="btn btn-ghost" id="toggleKey" type="button" title="Mostrar/ocultar"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div style="margin-top:6px;font-size:12px;color:var(--muted)">Nao tem chave ainda? <a href="/google-api.html" target="_blank" style="color:#6117C4;font-weight:600">Veja como obter de graca</a></div>
+      </div>
+
+      <div class="field">
+        <label for="query"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> O que você quer pesquisar?</label>
+        <input type="text" id="query" placeholder="Ex.: salão de beleza na Penha, Rio de Janeiro" />
+      </div>
+
+      <div class="field">
+        <label for="pages">Páginas (20 por página)</label>
+        <select id="pages">
+          <option value="1">1 página (~20)</option>
+          <option value="2">2 páginas (~40)</option>
+          <option value="3" selected>3 páginas (~60)</option>
+          <option value="4">4 páginas (~80)</option>
+          <option value="5">5 páginas (~100)</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" id="searchBtn" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Pesquisar negócios</button>
+    </section>
+
+    <div id="status"></div>
+
+    <!-- Resultados -->
+    <section class="card" id="resultsCard" style="display:none;">
+      <div class="results-head">
+        <h2>Resultados <span class="badge" id="count">0</span></h2>
+        <div class="export-row">
+          <button class="btn btn-csv" id="exportCsv" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV (planilha)</button>
+          <button class="btn btn-json" id="exportJson" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> JSON</button>
+        </div>
+      </div>
+      <div class="rasp-filters">
+        <div class="rf-title"><i data-lucide="filter"></i> Filtros</div>
+        <label class="rf-check"><input type="checkbox" id="fltSite"> Remover quem já tem site próprio</label>
+        <label class="rf-check"><input type="checkbox" id="fltInstagram"> Remover quem só tem Instagram</label>
+        <label class="rf-check"><input type="checkbox" id="fltFacebook"> Remover quem só tem Facebook</label>
+        <label class="rf-check"><input type="checkbox" id="fltFixo"> Remover fixos / sem WhatsApp</label>
+        <label class="rf-check"><input type="checkbox" id="fltDup"> Remover repetidos</label>
+        <div class="rf-note">⚠️ Os filtros marcados removem os contatos correspondentes ao <b>Salvar no Kanban</b>, exportar <b>CSV</b> ou <b>JSON</b>.</div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Telefone</th>
+              <th>E-mail</th>
+              <th>Categoria</th>
+              <th>Cidade</th>
+              <th>Bairro</th>
+              <th>Website</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    
+  </div>
+
+  
+
+</section>
+<section class="module" id="mod-ct">
+
+<div class="wrap">
+
+  <!-- ============ ABAS DE VISÃO + ENGRENAGEM ============ -->
+  <div class="ct-viewbar">
+    <div class="ct-viewtabs">
+      <button class="ct-vtab on" data-ctview="edit" type="button"><i data-lucide="file-pen-line"></i> Meus contratos</button>
+      <button class="ct-vtab" data-ctview="send" type="button"><i data-lucide="send"></i> Enviar contrato</button>
+    </div>
+    <button class="ct-gear" id="ctGear" type="button" title="Meus dados (fixos)" aria-label="Meus dados (fixos)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ VISÃO: MEUS CONTRATOS (editar) ============ -->
+  <div class="ct-view" id="ctViewEdit">
+    <div class="ct-cards" id="ctCardsEdit"><!-- cards de contrato + card "criar" injetados via JS --></div>
+  </div>
+
+  <!-- ============ VISÃO: ENVIAR ============ -->
+  <div class="ct-view" id="ctViewSend" style="display:none">
+  <div class="grid">
+    <!-- ============ FORMULÁRIO (dados de envio) ============ -->
+    <div class="panel">
+      <div class="panel-head"><h2>Enviar contrato</h2></div>
+      <div class="panel-body">
+
+        <div class="field">
+          <label>Contrato escolhido</label>
+          <select id="ctSelect"></select>
+        </div>
+
+        <div class="section-label">Dados da contratante (cliente)</div>
+        <div class="field">
+          <label>Nome ou Razão Social</label>
+          <input type="text" id="cliNome" placeholder="Ex.: João da Silva ou Empresa LTDA">
+        </div>
+        <div class="field">
+          <label>CPF / CNPJ</label>
+          <input type="text" id="cliDoc" placeholder="000.000.000-00">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>CEP</label>
+            <input type="text" id="cliCep" inputmode="numeric" placeholder="00000-000" maxlength="9" autocomplete="postal-code">
+            <div class="hint" id="cepStatus">Digite o CEP para preencher o endereço automaticamente.</div>
+          </div>
+          <div class="field">
+            <label>Número</label>
+            <input type="text" id="cliNum" inputmode="numeric" placeholder="Ex.: 123">
+          </div>
+        </div>
+        <div class="field">
+          <label>Logradouro (rua / avenida)</label>
+          <input type="text" id="cliRua" placeholder="Preenchido pelo CEP">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Bairro</label>
+            <input type="text" id="cliBairro" placeholder="Preenchido pelo CEP">
+          </div>
+          <div class="field">
+            <label>Complemento</label>
+            <input type="text" id="cliCompl" placeholder="Opcional (apto, bloco…)">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Cidade</label>
+            <input type="text" id="cliCidade" placeholder="Preenchido pelo CEP">
+          </div>
+          <div class="field">
+            <label>Estado (UF)</label>
+            <input type="text" id="cliUf" placeholder="UF" maxlength="2">
+          </div>
+        </div>
+        <div class="field">
+          <label>E-mail do cliente (para envio)</label>
+          <input type="email" id="cliEmail" placeholder="cliente@email.com">
+        </div>
+        <div class="field">
+          <label>WhatsApp do cliente</label>
+          <input type="tel" id="cliPhone" inputmode="numeric" placeholder="(11) 98765-4321">
+        </div>
+
+        <div class="section-label" id="ctValLabel" style="display:none">Valores e prazo</div>
+        <div id="ctDynFields"><!-- campos das variáveis de valor/prazo usadas no contrato --></div>
+
+        <div class="section-label">Data de assinatura</div>
+        <div class="field">
+          <input type="date" id="dataAssin">
+          <div class="hint">Já vem com a data de hoje. Pode trocar se precisar.</div>
+        </div>
+
+        <div class="btnrow">
+          <button class="btn-ghost" id="btnLimpar" type="button">Limpar dados</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PREVIEW ============ -->
+    <div class="preview-shell">
+      <div class="preview-toolbar">
+        <button class="btn-primary" id="btnPdf" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Gerar PDF / Imprimir</button>
+        <button class="btn-amber" id="btnEmail" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg> Enviar por e-mail</button>
+        <button class="btn-zap" id="btnCtWzap" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;flex-shrink:0"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.55.1-1.2.15-1.95-.1-.45-.15-1.05-.35-1.8-.65-3.15-1.35-5.2-4.55-5.35-4.75-.15-.2-1.3-1.7-1.3-3.25s.8-2.3 1.1-2.6c.3-.3.65-.4.85-.4h.6c.2 0 .45-.05.7.55.25.6.85 2.1.95 2.25.1.15.15.35.05.55-.1.2-.15.35-.3.55l-.45.55c-.15.15-.3.3-.15.6.15.3.75 1.25 1.65 2.05 1.15 1 2.1 1.35 2.4 1.5.3.15.5.1.65-.05.2-.2.75-.85.95-1.15.2-.3.4-.25.65-.15.25.1 1.7.8 2 .95.3.15.5.2.55.3.1.15.1.7-.15 1.4z"/></svg>
+          Enviar por WhatsApp
+        </button>
+      </div>
+      <div class="doc print-clean" id="doc"></div>
+    </div>
+  </div>
+  </div>
+
+</div>
+
+<div class="toast" id="ctToast"></div>
+
+
+
+</section>
+
+<!-- DASHBOARD MODULE -->
+<section class="module" id="mod-dash">
+  <div class="dash-page">
+    <div class="dash-page-hd">
+      <h2 class="gro"><i data-lucide="bar-chart-3"></i> Dashboard</h2>
+      <div class="sub">Ações, retornos e índices de conversão</div>
+    </div>
+    <div id="dashBody"></div>
+  </div>
+</section>
+
+</div>
+<!-- ── Tela de Planos ── -->
+<div id="plansOverlay" class="fullscreen-overlay" style="display:none">
+  <div class="plans-account-bar" id="plansAccountBar" style="display:none">
+    <span id="plansEmail"></span>
+    <button class="btn-link" id="btnLogoutPlans">Sair</button>
+  </div>
+  <button class="plans-close" id="plansClose" style="display:none" title="Voltar ao app" aria-label="Voltar ao app">✕</button>
+  <div class="plans-container">
+    <span class="plans-kicker">Prospect CRM</span>
+    <h1 class="plans-title" id="plansTitle">Prospecte, organize e feche —<br>tudo em um único lugar.</h1>
+    <p class="plans-sub" id="plansSub">Pare de perder tempo buscando clientes manualmente. Com o Prospect CRM você encontra leads qualificados, acompanha cada negócio no funil e envia propostas profissionais em PDF — por <strong>menos de R$&nbsp;1 por dia</strong>.</p>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-label-from">A PARTIR DE</div>
+        <div class="plan-name">Mensal</div>
+        <div class="plan-price">R$&nbsp;20<span class="plan-period">/mês</span></div>
+        <div class="plan-tagline">Acesso completo. Sem compromisso.</div>
+        <ul class="plan-micro-list">
+          <li>Prospecção ilimitada de leads</li>
+          <li>Funil Kanban visual e intuitivo</li>
+          <li>Contratos automáticos e personalizados</li>
+          <li>Facilitador de envio via WhatsApp</li>
+          <li>Mensagens personalizadas com IA</li>
+          <li>Dashboard com métricas em tempo real</li>
+        </ul>
+        <button class="plan-btn" id="btnCheckoutMensal">Começar agora</button>
+        <button class="plan-btn plan-btn--alt" id="btnPixMensal">Pix ou Boleto (pagamento único)</button>
+      </div>
+      <div class="plan-card plan-card--highlight">
+        <div class="plan-badge"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Mais Popular</div>
+        <div class="plan-label-from">A PARTIR DE</div>
+        <div class="plan-name">Anual</div>
+        <div class="plan-price plan-price-month">R$&nbsp;16,60<span class="plan-period">/mês</span></div>
+        <div class="plan-price-year">cobrado em uma parcela de R$&nbsp;200/ano</div>
+        <div class="plan-save">✦ Economize R$&nbsp;40 — 2 meses grátis</div>
+        <ul class="plan-micro-list">
+          <li>Prospecção ilimitada de leads</li>
+          <li>Funil Kanban visual e intuitivo</li>
+          <li>Contratos automáticos e personalizados</li>
+          <li>Facilitador de envio via WhatsApp</li>
+          <li>Mensagens personalizadas com IA</li>
+          <li>Dashboard com métricas em tempo real</li>
+        </ul>
+        <button class="plan-btn plan-btn--primary" id="btnCheckoutAnual">Quero o plano anual</button>
+        <button class="plan-btn plan-btn--alt" id="btnPixAnual">Pix ou Boleto (pagamento único)</button>
+      </div>
+    </div>
+    <div class="plans-included">
+      <div class="plans-included-title">Tudo que está incluído nos dois planos</div>
+      <ul class="plans-included-list">
+        <li>
+          <span class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="benefit-text"><strong>Prospecção inteligente de leads</strong><span>Pesquise qualquer nicho ou região e encontre contatos qualificados em segundos — sem planilha, sem esforço manual.</span></div>
+        </li>
+        <li>
+          <span class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="benefit-text"><strong>Funil Kanban visual</strong><span>Visualize cada negócio no estágio certo. Mova leads entre colunas e nunca perca um follow-up.</span></div>
+        </li>
+        <li>
+          <span class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="benefit-text"><strong>Contratos automáticos e personalizados</strong><span>Faça upload do seu modelo, preencha os dados do cliente e gere contratos prontos e personalizados automaticamente — sem retrabalho.</span></div>
+        </li>
+        <li>
+          <span class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="benefit-text"><strong>Facilitador de envio via WhatsApp</strong><span>A mensagem já sai personalizada com Spintax automático. Com um clique, o WhatsApp abre direto com o texto pronto para enviar — sem copiar, sem perder tempo.</span></div>
+        </li>
+        <li>
+          <span class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="benefit-text"><strong>Anti-spam automático com Spintax</strong><span>Varie automaticamente o texto das mensagens para evitar bloqueios e garantir entregabilidade.</span></div>
+        </li>
+        <li>
+          <span class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="benefit-text"><strong>Mensagens personalizadas com IA ✨</strong><span>Escreva sua própria saudação, introdução, corpo e finalização e deixe a IA gerar variações automáticas de cada bloco — pronto em Spintax, sem esforço manual.</span></div>
+        </li>
+        <li>
+          <span class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="benefit-text"><strong>Dashboard com métricas em tempo real</strong><span>Acompanhe leads, conversões e mensagens enviadas num único painel claro e objetivo.</span></div>
+        </li>
+        <li>
+          <span class="benefit-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="benefit-text"><strong>Acesso em qualquer dispositivo</strong><span>Use no celular, tablet ou computador. Suas prospecções sempre ao alcance, onde você estiver.</span></div>
+        </li>
+      </ul>
+      <p class="plans-cta-line">Cancele quando quiser. Sem burocracia. Sem multa.</p>
+    </div>
+    <p class="plans-trust">
+      <span class="lock-row"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Pagamento 100% seguro via Mercado Pago</span>
+      Pix · Cartão de crédito · Boleto bancário
+    </p>
+    <button class="plans-verify-btn" id="btnVerifyPayment">Já paguei — Verificar meu acesso</button>
+    <div class="plans-loading" id="plansLoading" style="display:none">Redirecionando para o pagamento…</div>
+  </div>
+</div>
+
+<!-- ── Onboarding ── -->
+<div id="onbOverlay" class="fullscreen-overlay" style="display:none">
+  <div id="onbStep1" class="onb-step">
+    <div class="onb-card">
+      <div class="onb-emoji"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L9.5 9.5 3 12l6.5 2.5L12 21l2.5-6.5L21 12l-6.5-2.5z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></svg></div>
+      <h2 class="onb-title">Bem-vindo ao Prospect CRM!</h2>
+      <p class="onb-desc">Vamos personalizar o app pra você em menos de 2 minutos. No fim, é só buscar seus primeiros leads.</p>
+      <button class="onb-btn" id="onbNext1">Vamos começar <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.2em"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+  <div id="onbStep2" class="onb-step" style="display:none">
+    <div class="onb-progress">
+      <div class="onb-progress-dots">
+        <div class="onb-progress-dot"></div>
+        <div class="onb-progress-dot active"></div>
+        <div class="onb-progress-dot"></div>
+        <div class="onb-progress-dot"></div>
+      </div>
+      Passo 2 de 4
+    </div>
+    <div class="onb-card">
+      <h2 class="onb-title">Qual é o seu ramo?</h2>
+      <p class="onb-desc">As mensagens de prospecção, follow-up e modelos se adaptam automaticamente ao que você faz.</p>
+      <div class="onb-profiles" id="onbProfiles"></div>
+      <button class="onb-btn" id="onbProfileNext">Continuar <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.2em"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      <button class="onb-skip" id="onbProfileSkip">Escolher depois</button>
+    </div>
+  </div>
+  <div id="onbStep3" class="onb-step" style="display:none">
+    <div class="onb-progress">
+      <div class="onb-progress-dots">
+        <div class="onb-progress-dot"></div>
+        <div class="onb-progress-dot"></div>
+        <div class="onb-progress-dot active"></div>
+        <div class="onb-progress-dot"></div>
+      </div>
+      Passo 3 de 4
+    </div>
+    <div class="onb-card">
+      <h2 class="onb-title">Conecte sua busca de leads</h2>
+      <p class="onb-desc">Cada cliente usa a própria chave do Google — nunca compartilhamos seus dados.</p>
+      <ol class="onb-steps-list">
+        <li>Acesse <strong>console.cloud.google.com</strong></li>
+        <li>Crie um projeto e ative a <strong>Places API (New)</strong></li>
+        <li>Em "Credenciais", crie uma <strong>Chave de API</strong></li>
+        <li>Cole ela abaixo e clique em Testar e Salvar</li>
+      </ol>
+      <input id="onbKeyInput" type="text" class="onb-input" placeholder="AIza…">
+      <button class="onb-btn" id="onbBtnTestKey">Testar e Salvar</button>
+      <div class="onb-msg" id="onbKeyMsg"></div>
+      <button class="onb-skip" id="onbKeySkip">Configurar depois</button>
+      <p class="onb-help-link">Dúvidas? Veja a <a href="/help.html">central de ajuda</a>.</p>
+    </div>
+  </div>
+  <div id="onbStep4" class="onb-step" style="display:none">
+    <div class="onb-progress">
+      <div class="onb-progress-dots">
+        <div class="onb-progress-dot"></div>
+        <div class="onb-progress-dot"></div>
+        <div class="onb-progress-dot"></div>
+        <div class="onb-progress-dot active"></div>
+      </div>
+      Passo 4 de 4
+    </div>
+    <div class="onb-card">
+      <div class="onb-emoji"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h2 class="onb-title" id="onbDoneTitle">Tudo pronto!</h2>
+      <p class="onb-desc">Vá para a aba <strong>Raspador</strong>, escolha uma cidade e nicho, e clique em Buscar para encontrar seus primeiros leads.</p>
+      <button class="onb-btn" id="onbBtnFinish">Ir para o aplicativo <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.2em"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script src="/js/profiles.js"></script>
+<script src="/js/mensagens.js"></script>
+<script src="/js/leads.js"></script>
+<script src="/js/raspagem.js"></script>
+<script src="/js/contratos.js"></script>
+<!-- Ícones auto-hospedados (CSP-safe · zero CDN) -->
+<script src="/js/icons.js"></script>
+</body>
+</html>
